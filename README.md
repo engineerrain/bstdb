@@ -1,3 +1,3 @@
 hi :)
 
-This project entails a demonstration of a plain Binary Search Tree, showcasing my understanding of one of the core algorithmic foundations of database engines.
+This project implements a binary search tree, demonstrating my understanding of a fundamental data structure used in database indexing and search.
