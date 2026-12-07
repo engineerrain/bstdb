@@ -41,3 +41,19 @@ func (t *BST[K, V]) PreOrder() iter.Seq2[K, V] {
 		walk(t.root)
 	}
 }
+
+func (t *BST[K, V]) PostOrder() iter.Seq2[K, V] {
+	return func(yield func(K, V) bool) {
+		var walk func(*node[K, V]) bool
+		walk = func(n *node[K, V]) bool {
+			if n == nil {
+				return true
+			}
+			if !walk(n.left) || !walk(n.right) {
+				return false
+			}
+			return yield(n.key, n.value)
+		}
+		walk(t.root)
+	}
+}
